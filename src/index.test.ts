@@ -7,6 +7,7 @@ const mockStartAuthorizationFlow = vi.fn();
 const mockGetAccessToken = vi.fn();
 
 const mockRegisterWeightTool = vi.fn();
+const mockRegisterBodyFatTool = vi.fn();
 const mockRegisterSleepTool = vi.fn();
 const mockRegisterProfileTool = vi.fn();
 const mockRegisterActivitiesTool = vi.fn();
@@ -34,6 +35,7 @@ vi.doMock('./auth.js', () => ({
   getAccessToken: mockGetAccessToken,
 }));
 vi.doMock('./weight.js', () => ({ registerWeightTool: mockRegisterWeightTool }));
+vi.doMock('./body-fat.js', () => ({ registerBodyFatTool: mockRegisterBodyFatTool }));
 vi.doMock('./sleep.js', () => ({ registerSleepTool: mockRegisterSleepTool }));
 vi.doMock('./profile.js', () => ({ registerProfileTool: mockRegisterProfileTool }));
 vi.doMock('./activities.js', () => ({ registerActivitiesTool: mockRegisterActivitiesTool }));
@@ -131,6 +133,7 @@ describe('index.ts script execution', () => {
     await import('../src/index.js');
 
     expect(mockRegisterWeightTool).toHaveBeenCalledWith(mockMcpServerInstance, mockGetAccessToken);
+    expect(mockRegisterBodyFatTool).toHaveBeenCalledWith(mockMcpServerInstance, mockGetAccessToken);
     expect(mockRegisterSleepTool).toHaveBeenCalledWith(mockMcpServerInstance, mockGetAccessToken);
     expect(mockRegisterProfileTool).toHaveBeenCalledWith(mockMcpServerInstance, mockGetAccessToken);
     expect(mockRegisterActivitiesTool).toHaveBeenCalledWith(mockMcpServerInstance, mockGetAccessToken);
