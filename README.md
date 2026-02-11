@@ -136,6 +136,7 @@ Both options open the **MCP Inspector** at `http://localhost:5173` where you can
 | Tool | Description | Parameters |
 |------|-------------|------------|
 | `get_weight` | Weight data over time periods | `period`: `1d`, `7d`, `30d`, `3m`, `6m`, `1y` |
+| `get_body_fat` | Body fat percentage over time periods | `period`: `1d`, `7d`, `30d`, `3m`, `6m`, `1y` |
 | `get_sleep_by_date_range` | Sleep logs for date range (max 100 days) | `startDate`, `endDate` (YYYY-MM-DD) |
 | `get_exercises` | Activity/exercise logs after date | `afterDate` (YYYY-MM-DD), `limit` (1-100) |
 | `get_daily_activity_summary` | Daily activity summary with goals | `date` (YYYY-MM-DD) |
@@ -206,4 +207,3 @@ npm run dev           # Run with MCP inspector
 ```
 
 **Architecture:** See [TASKS.md](TASKS.md) for improvement opportunities and technical details.
-
